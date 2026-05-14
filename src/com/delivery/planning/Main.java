@@ -10,12 +10,6 @@ import com.delivery.planning.model.Ride;
 import com.delivery.planning.service.PlannerService;
 import com.delivery.planning.service.SharedStore;
 
-/**
- * Module 2 - Delivery Planning and Courier Assignment.
- *
- * One run = one batch. The module reads orders_input.json and couriers.json,
- * assigns orders to couriers, and writes orders_planned.json.
- */
 public class Main {
 
     public static void main(String[] args) throws IOException {

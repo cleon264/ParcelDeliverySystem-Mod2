@@ -10,31 +10,15 @@ import com.delivery.planning.model.Courier;
 import com.delivery.planning.model.InputOrder;
 import com.delivery.planning.model.Ride;
 
-/**
- * The planning strategy.
- *
- * Strategy (intentionally simple, as the project guidelines allow):
- *   1. Group all orders by businessClientId.
- *   2. For each business-client group, hand the orders out to the next
- *      available courier, up to that courier's vehicleCapacity.
- *   3. Each courier is used for at most one ride per batch.
- *   4. If we run out of couriers, the leftover orders are reported as
- *      "unassigned" so the team can see what happened.
- *
- * Constraint enforced from the System Design Guidelines:
- *   "All orders executed by one courier in one ride belong to the same
- *    business client."
- */
 public class PlannerService {
 
     public Plan plan(List<InputOrder> orders, List<Courier> couriers) {
-        // 1. Group orders by business client (LinkedHashMap preserves first-seen order).
+
         Map<String, List<InputOrder>> byClient = new LinkedHashMap<>();
         for (InputOrder o : orders) {
             byClient.computeIfAbsent(o.getBusinessClientId(), k -> new ArrayList<>()).add(o);
         }
 
-        // 2. Round-robin couriers. Each courier may be used at most once per batch.
         List<Courier> pool = new ArrayList<>(couriers);
         List<Ride> rides = new ArrayList<>();
         List<String> unassigned = new ArrayList<>();
@@ -64,7 +48,6 @@ public class PlannerService {
         return new Plan(rides, unassigned);
     }
 
-    /** Result wrapper. */
     public static final class Plan {
         public final List<Ride> rides;
         public final List<String> unassignedOrderIds;

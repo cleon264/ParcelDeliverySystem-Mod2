@@ -6,7 +6,6 @@ import java.util.Map;
 
 import com.delivery.planning.util.Json;
 
-/** A geographic point with an optional human-readable name. */
 public class Location {
 
     private String name;

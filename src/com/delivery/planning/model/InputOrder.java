@@ -4,10 +4,6 @@ import java.util.Map;
 
 import com.delivery.planning.util.Json;
 
-/**
- * A delivery order as read from orders_input.json (Module 1 output).
- * Only the subset of fields needed for planning is exposed.
- */
 public class InputOrder {
 
     private String   orderId;

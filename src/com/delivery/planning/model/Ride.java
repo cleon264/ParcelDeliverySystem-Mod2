@@ -5,10 +5,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * A ride: one courier, one business client, an ordered list of assigned orders.
- * Each ride respects the courier's vehicleCapacity (number of parcels).
- */
 public class Ride {
 
     private final String rideId;

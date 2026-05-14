@@ -4,7 +4,6 @@ import java.util.Map;
 
 import com.delivery.planning.util.Json;
 
-/** Courier as read from couriers.json. Only the fields planning needs. */
 public class Courier {
 
     private String   courierId;

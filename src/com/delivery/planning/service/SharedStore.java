@@ -14,7 +14,6 @@ import com.delivery.planning.model.InputOrder;
 import com.delivery.planning.model.Ride;
 import com.delivery.planning.util.Json;
 
-/** Reads and writes JSON files in the shared-data folder. */
 public class SharedStore {
 
     public static final String DEFAULT_SHARED_DIR = "C:/dev/DeliverySystem/shared-data";
@@ -28,8 +27,6 @@ public class SharedStore {
 
     public Path getSharedDir() { return sharedDir; }
 
-    // -------- couriers.json --------
-
     public List<Courier> loadCouriers() throws IOException {
         Path p = sharedDir.resolve("couriers.json");
         if (!Files.exists(p)) {
@@ -41,8 +38,6 @@ public class SharedStore {
         for (Object o : arr) out.add(Courier.fromMap(Json.asObject(o)));
         return out;
     }
-
-    // -------- orders_input.json --------
 
     public InputBatch loadInputBatch() throws IOException {
         Path p = sharedDir.resolve("orders_input.json");
@@ -58,8 +53,6 @@ public class SharedStore {
         return new InputBatch(batchId, orders);
     }
 
-    // -------- orders_planned.json --------
-
     public void savePlanned(String batchId, List<Ride> rides, List<String> unassignedOrderIds) throws IOException {
         Path p = sharedDir.resolve("orders_planned.json");
         Map<String, Object> root = new LinkedHashMap<>();
@@ -73,7 +66,6 @@ public class SharedStore {
         Json.writeFile(p, root);
     }
 
-    /** Tiny container - Java 8 friendly (no records). */
     public static final class InputBatch {
         public final String batchId;
         public final List<InputOrder> orders;

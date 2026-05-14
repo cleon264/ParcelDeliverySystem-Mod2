@@ -3,10 +3,6 @@ package com.delivery.planning.model;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/**
- * An order that has been placed onto a ride.
- * Status starts as "assigned" - execution module (Module 3) updates it later.
- */
 public class AssignedOrder {
 
     private final InputOrder source;

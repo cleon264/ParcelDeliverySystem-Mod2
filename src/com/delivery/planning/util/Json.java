@@ -9,24 +9,9 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Minimal JSON parser and serializer in pure Java (no external dependencies).
- *
- * Supports the standard JSON value types:
- *   - object  ->  Map<String, Object>  (LinkedHashMap, preserves key order)
- *   - array   ->  List<Object>          (ArrayList)
- *   - string  ->  String
- *   - number  ->  Long (integer) or Double (decimal/exponent)
- *   - boolean ->  Boolean
- *   - null    ->  Java null
- *
- * Intentionally compact (~250 lines) so first-year students can read it end to end.
- */
 public final class Json {
 
     private Json() {}
-
-    // -------- Public API --------
 
     public static Object parse(String text) {
         Parser p = new Parser(text);
@@ -61,8 +46,6 @@ public final class Json {
         Files.write(path, stringify(value, true).getBytes(StandardCharsets.UTF_8));
     }
 
-    // -------- Convenience type helpers --------
-
     @SuppressWarnings("unchecked")
     public static Map<String, Object> asObject(Object o) {
         if (o == null) return new LinkedHashMap<>();
@@ -92,8 +75,6 @@ public final class Json {
         if (o instanceof Number) return ((Number) o).doubleValue();
         return Double.parseDouble(o.toString());
     }
-
-    // -------- Writer --------
 
     private static void write(StringBuilder sb, Object value, boolean pretty, int indent) {
         if (value == null)                  sb.append("null");
@@ -160,8 +141,6 @@ public final class Json {
         }
         sb.append('"');
     }
-
-    // -------- Parser --------
 
     private static final class Parser {
         final String text;
