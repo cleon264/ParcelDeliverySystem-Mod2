@@ -7,6 +7,7 @@ import com.delivery.planning.model.AssignedOrder;
 import com.delivery.planning.model.Courier;
 import com.delivery.planning.model.InputOrder;
 import com.delivery.planning.model.Ride;
+import com.delivery.planning.model.files.OrdersInputFile;
 import com.delivery.planning.service.PlannerService;
 import com.delivery.planning.service.SharedStore;
 
@@ -17,12 +18,12 @@ public class Main {
         System.out.println("=== Module 2: Delivery Planning ===");
         System.out.println("Shared folder: " + store.getSharedDir().toAbsolutePath());
 
-        SharedStore.InputBatch batch = store.loadInputBatch();
+        OrdersInputFile inputFile = store.loadOrdersInput();
         List<Courier> couriers = store.loadCouriers();
-        List<InputOrder> orders = batch.orders;
+        List<InputOrder> orders = inputFile.getOrders();
 
         System.out.println();
-        System.out.println("Read batch       : " + batch.batchId);
+        System.out.println("Read batch       : " + inputFile.getBatchId());
         System.out.println("Orders to plan   : " + orders.size());
         System.out.println("Available couriers: " + couriers.size());
 
@@ -44,7 +45,7 @@ public class Main {
                     + plan.unassignedOrderIds);
         }
 
-        store.savePlanned(batch.batchId, plan.rides, plan.unassignedOrderIds);
+        store.saveOrdersPlanned(inputFile.getBatchId(), plan.rides, plan.unassignedOrderIds);
         System.out.println();
         System.out.println("Wrote " + store.getSharedDir().resolve("orders_planned.json"));
     }
@@ -54,7 +55,7 @@ public class Main {
         boolean first = true;
         for (AssignedOrder ao : r.getAssignedOrders()) {
             if (!first) sb.append(", ");
-            sb.append(ao.getSource().getOrderId());
+            sb.append(ao.getOrderId());
             first = false;
         }
         return sb.append(']').toString();

@@ -5,6 +5,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+import com.delivery.planning.enums.OrderStatus;
 import com.delivery.planning.model.AssignedOrder;
 import com.delivery.planning.model.Courier;
 import com.delivery.planning.model.InputOrder;
@@ -13,7 +14,6 @@ import com.delivery.planning.model.Ride;
 public class PlannerService {
 
     public Plan plan(List<InputOrder> orders, List<Courier> couriers) {
-
         Map<String, List<InputOrder>> byClient = new LinkedHashMap<>();
         for (InputOrder o : orders) {
             byClient.computeIfAbsent(o.getBusinessClientId(), k -> new ArrayList<>()).add(o);
@@ -39,7 +39,7 @@ public class PlannerService {
                 rideCounter++;
                 for (int i = 0; i < take; i++) {
                     InputOrder o = queue.remove(0);
-                    ride.add(new AssignedOrder(o, i + 1, "assigned"));
+                    ride.add(AssignedOrder.of(o, i + 1, OrderStatus.ASSIGNED));
                 }
                 rides.add(ride);
             }
@@ -49,8 +49,10 @@ public class PlannerService {
     }
 
     public static final class Plan {
+
         public final List<Ride> rides;
         public final List<String> unassignedOrderIds;
+
         public Plan(List<Ride> rides, List<String> unassignedOrderIds) {
             this.rides = rides;
             this.unassignedOrderIds = unassignedOrderIds;
