@@ -21,7 +21,7 @@ import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 
 public class SharedStore {
 
-    public static final String DEFAULT_SHARED_DIR = "C:/dev/DeliverySystem/shared-data";
+    public static final String DEFAULT_SHARED_DIR = "../shared-data";
 
     private final Path sharedDir;
     private final ObjectMapper mapper;
