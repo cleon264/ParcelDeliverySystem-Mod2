@@ -7,7 +7,6 @@ import com.delivery.planning.model.AssignedOrder;
 import com.delivery.planning.model.Courier;
 import com.delivery.planning.model.InputOrder;
 import com.delivery.planning.model.Ride;
-import com.delivery.planning.model.files.OrdersInputFile;
 import com.delivery.planning.service.PlannerService;
 import com.delivery.planning.service.SharedStore;
 
@@ -18,13 +17,11 @@ public class Main {
         System.out.println("=== Module 2: Delivery Planning ===");
         System.out.println("Shared folder: " + store.getSharedDir().toAbsolutePath());
 
-        OrdersInputFile inputFile = store.loadOrdersInput();
+        List<InputOrder> orders = store.loadInputOrders();
         List<Courier> couriers = store.loadCouriers();
-        List<InputOrder> orders = inputFile.getOrders();
 
         System.out.println();
-        System.out.println("Read batch       : " + inputFile.getBatchId());
-        System.out.println("Orders to plan   : " + orders.size());
+        System.out.println("Orders to plan    : " + orders.size());
         System.out.println("Available couriers: " + couriers.size());
 
         PlannerService planner = new PlannerService();
@@ -45,7 +42,7 @@ public class Main {
                     + plan.unassignedOrderIds);
         }
 
-        store.saveOrdersPlanned(inputFile.getBatchId(), plan.rides, plan.unassignedOrderIds);
+        store.saveOrdersPlanned(plan.rides, plan.unassignedOrderIds);
         System.out.println();
         System.out.println("Wrote " + store.getSharedDir().resolve("orders_planned.json"));
     }

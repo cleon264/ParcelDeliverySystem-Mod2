@@ -4,11 +4,11 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.time.LocalDateTime;
 import java.util.Collections;
 import java.util.List;
 
 import com.delivery.planning.model.Courier;
+import com.delivery.planning.model.InputOrder;
 import com.delivery.planning.model.Ride;
 import com.delivery.planning.model.files.CouriersFile;
 import com.delivery.planning.model.files.OrdersInputFile;
@@ -50,21 +50,20 @@ public class SharedStore {
         return file.getCouriers() == null ? Collections.emptyList() : file.getCouriers();
     }
 
-    public OrdersInputFile loadOrdersInput() throws IOException {
+    public List<InputOrder> loadInputOrders() throws IOException {
         Path path = sharedDir.resolve("orders_input.json");
         if (!Files.exists(path)) {
             throw new IOException("orders_input.json not found in " + sharedDir.toAbsolutePath()
                     + " - has Module 1 run yet?");
         }
-        return mapper.readValue(path.toFile(), OrdersInputFile.class);
+        OrdersInputFile file = mapper.readValue(path.toFile(), OrdersInputFile.class);
+        return file.getOrders() == null ? Collections.emptyList() : file.getOrders();
     }
 
-    public void saveOrdersPlanned(String batchId, List<Ride> rides, List<String> unassignedOrderIds) throws IOException {
+    public void saveOrdersPlanned(List<Ride> rides, List<String> unassignedOrderIds) throws IOException {
         Path path = sharedDir.resolve("orders_planned.json");
         Files.createDirectories(path.getParent());
         OrdersPlannedFile file = new OrdersPlannedFile();
-        file.setBatchId(batchId);
-        file.setGeneratedAt(LocalDateTime.now());
         file.setRides(rides);
         file.setUnassignedOrders(unassignedOrderIds);
         mapper.writeValue(path.toFile(), file);
