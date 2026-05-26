@@ -36,21 +36,3 @@ One run processes one batch and exits.
 
 This module always writes `assigned` as the initial status of every order.
 
-## Planning strategy
-
-```
-group orders by businessClientId
-for each business-client group:
-    while orders remain in this group:
-        pick the next unused courier
-        let take = min(courier.vehicleCapacity, orders_remaining)
-        create a ride with `take` orders for this courier
-        if no couriers left -> remaining orders go to "unassignedOrders"
-```
-
-Intentionally simple - not mathematically optimal, but respects all constraints
-from the System Design Guidelines:
-
-* each ride is single-client,
-* `vehicleCapacity` is never exceeded,
-* every courier is used at most once per batch.
