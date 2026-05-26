@@ -54,27 +54,3 @@ from the System Design Guidelines:
 * each ride is single-client,
 * `vehicleCapacity` is never exceeded,
 * every courier is used at most once per batch.
-
-## Source layout
-
-```
-src\main\java\com\delivery\planning\
-    Main.java
-    enums\
-        OrderStatus.java
-        OrderType.java
-        VehicleType.java
-    model\
-        AssignedOrder.java
-        Courier.java
-        InputOrder.java
-        Location.java
-        Ride.java
-        files\
-            CouriersFile.java
-            OrdersInputFile.java
-            OrdersPlannedFile.java
-    service\
-        PlannerService.java
-        SharedStore.java
-```
