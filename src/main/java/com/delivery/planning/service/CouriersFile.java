@@ -1,6 +1,6 @@
 package com.delivery.planning.service;
 
-import com.delivery.planning.model.Courier;
+import git initcom.delivery.planning.model.Courier;
 import java.util.List;
 
 public class CouriersFile {
