@@ -1,0 +1,28 @@
+{
+  "couriers": [
+    {
+      "courierId": "C1",
+      "password": "pass-c1",
+      "name": "Lukas Becker",
+      "vehicleType": "bike",
+      "vehicleCapacity": 2,
+      "currentLocation": {"lat": 50.1070, "lon": 8.6700}
+    },
+    {
+      "courierId": "C2",
+      "password": "pass-c2",
+      "name": "Sara Schmidt",
+      "vehicleType": "van",
+      "vehicleCapacity": 4,
+      "currentLocation": {"lat": 50.1050, "lon": 8.6900}
+    },
+    {
+      "courierId": "C3",
+      "password": "pass-c3",
+      "name": "Mateo Rossi",
+      "vehicleType": "car",
+      "vehicleCapacity": 3,
+      "currentLocation": {"lat": 50.1130, "lon": 8.6850}
+    }
+  ]
+}

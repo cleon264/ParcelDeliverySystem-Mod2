@@ -1,0 +1,52 @@
+{
+  "orders": [
+    {
+      "orderId": "O1",
+      "businessClientId": "BC101",
+      "orderCreationTimestamp": "2026-05-26T09:05:00",
+      "orderType": "standard",
+      "pickupTimestamp": "2026-05-26T10:00:00",
+      "pickupLocation":   {"name": "Warehouse A", "lat": 50.1109, "lon": 8.6821},
+      "deliveryLocation": {"name": "Frankfurt West", "lat": 50.1163, "lon": 8.6540},
+      "deliveryTimestamp": "2026-05-26T11:30:00",
+      "endCustomerName": "Anna Meyer",
+      "endCustomerAddress": "Mainzer Landstrasse 50, Frankfurt"
+    },
+    {
+      "orderId": "O2",
+      "businessClientId": "BC101",
+      "orderCreationTimestamp": "2026-05-26T09:06:00",
+      "orderType": "standard",
+      "pickupTimestamp": "2026-05-26T10:00:00",
+      "pickupLocation":   {"name": "Warehouse A", "lat": 50.1109, "lon": 8.6821},
+      "deliveryLocation": {"name": "Frankfurt North", "lat": 50.1400, "lon": 8.7420},
+      "deliveryTimestamp": "2026-05-26T11:45:00",
+      "endCustomerName": "Omar Hassan",
+      "endCustomerAddress": "Eschersheimer Landstr 12, Frankfurt"
+    },
+    {
+      "orderId": "O3",
+      "businessClientId": "BC101",
+      "orderCreationTimestamp": "2026-05-26T09:08:00",
+      "orderType": "standard",
+      "pickupTimestamp": "2026-05-26T10:00:00",
+      "pickupLocation":   {"name": "Warehouse A", "lat": 50.1109, "lon": 8.6821},
+      "deliveryLocation": {"name": "Frankfurt West", "lat": 50.1163, "lon": 8.6540},
+      "deliveryTimestamp": "2026-05-26T11:30:00",
+      "endCustomerName": "Anna Meyer",
+      "endCustomerAddress": "Mainzer Landstrasse 50, Frankfurt"
+    },
+    {
+      "orderId": "O4",
+      "businessClientId": "BC202",
+      "orderCreationTimestamp": "2026-05-26T09:12:00",
+      "orderType": "express",
+      "pickupTimestamp": "2026-05-26T10:15:00",
+      "pickupLocation":   {"name": "Zalando Hub Frankfurt", "lat": 50.1085, "lon": 8.6920},
+      "deliveryLocation": {"name": "Sachsenhausen", "lat": 50.1020, "lon": 8.6810},
+      "deliveryTimestamp": "2026-05-26T11:00:00",
+      "endCustomerName": "Julia Klein",
+      "endCustomerAddress": "Schweizer Strasse 5, Frankfurt"
+    }
+  ]
+}
