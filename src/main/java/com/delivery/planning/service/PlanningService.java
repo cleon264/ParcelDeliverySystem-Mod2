@@ -51,9 +51,9 @@ public class PlanningService {
      */
     public PlanningResult plan(List<InputOrder> orders, List<Courier> couriers) {
 
-        List<Ride>   rides              = new ArrayList<>();
+        List<Ride> rides = new ArrayList<>();
         List<String> unassignedOrderIds = new ArrayList<>();
-        int          rideCounter        = 1;  // R1, R2, R3 ...
+        int rideCounter = 1;  // R1, R2, R3 ...
 
         // ----------------------------------------------------------------
         // STEP 1: Group orders by businessClientId
@@ -76,7 +76,7 @@ public class PlanningService {
         // ----------------------------------------------------------------
         for (Map.Entry<String, List<InputOrder>> entry : ordersByClient.entrySet()) {
 
-            String            clientId     = entry.getKey();
+            String clientId = entry.getKey();
             List<InputOrder>  clientOrders = entry.getValue();
 
             int i = 0;  // index into this client's orders
@@ -153,7 +153,11 @@ public class PlanningService {
             this.unassignedOrderIds = unassignedOrderIds;
         }
 
-        public List<Ride>   getRides()               { return rides; }
-        public List<String> getUnassignedOrderIds()  { return unassignedOrderIds; }
+        public List<Ride> getRides() {
+            return rides;
+        }
+        public List<String> getUnassignedOrderIds() {
+            return unassignedOrderIds;
+        }
     }
 }

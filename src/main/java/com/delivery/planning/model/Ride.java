@@ -26,7 +26,9 @@ public class Ride {
     private List<AssignedOrder> assignedOrders;
 
     // No-arg constructor — required by Jackson
-    public Ride() {}
+    public Ride() {
+
+    }
 
     /**
      * Constructor used by PlanningService when building rides.
@@ -40,16 +42,32 @@ public class Ride {
     }
 
     // --- Getters ---
-    public String              getRideId()           { return rideId; }
-    public String              getCourierId()        { return courierId; }
-    public String              getBusinessClientId() { return businessClientId; }
-    public List<AssignedOrder> getAssignedOrders()   { return assignedOrders; }
+    public String getRideId() {
+        return rideId;
+    }
+    public String getCourierId() {
+        return courierId;
+    }
+    public String getBusinessClientId() {
+        return businessClientId;
+    }
+    public List<AssignedOrder> getAssignedOrders() {
+        return assignedOrders;
+    }
 
     // --- Setters ---
-    public void setRideId(String rideId)                            { this.rideId = rideId; }
-    public void setCourierId(String courierId)                      { this.courierId = courierId; }
-    public void setBusinessClientId(String businessClientId)        { this.businessClientId = businessClientId; }
-    public void setAssignedOrders(List<AssignedOrder> assignedOrders){ this.assignedOrders = assignedOrders; }
+    public void setRideId(String rideId) {
+        this.rideId = rideId;
+    }
+    public void setCourierId(String courierId) {
+        this.courierId = courierId;
+    }
+    public void setBusinessClientId(String businessClientId) {
+        this.businessClientId = businessClientId;
+    }
+    public void setAssignedOrders(List<AssignedOrder> assignedOrders) {
+        this.assignedOrders = assignedOrders;
+    }
 
     @Override
     public String toString() {

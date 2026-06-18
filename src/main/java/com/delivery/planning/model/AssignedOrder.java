@@ -43,9 +43,6 @@ public class AssignedOrder {
     /**
      * Build an AssignedOrder directly from an InputOrder.
      * Called by PlanningService when assigning orders to a ride.
-     *
-     * @param source        the original order from orders_input.json
-     * @param sequenceIndex the position in the ride (1-based)
      */
     public static AssignedOrder fromInputOrder(InputOrder source, int sequenceIndex) {
         AssignedOrder ao = new AssignedOrder();
@@ -62,29 +59,75 @@ public class AssignedOrder {
     }
 
     // --- Getters ---
-    public String        getOrderId()           { return orderId; }
-    public int           getSequenceIndex()     { return sequenceIndex; }
-    public OrderStatus   getStatus()            { return status; }
-    public LocalDateTime getPickupTimestamp()   { return pickupTimestamp; }
-    public LocalDateTime getDeliveryTimestamp() { return deliveryTimestamp; }
-    public Location      getPickupLocation()    { return pickupLocation; }
-    public Location      getDeliveryLocation()  { return deliveryLocation; }
-    public String        getEndCustomerName()   { return endCustomerName; }
-    public String        getEndCustomerAddress(){ return endCustomerAddress; }
+    public String getOrderId()           {
+        return orderId;
+    }
+
+    public int getSequenceIndex()     {
+        return sequenceIndex;
+    }
+
+    public OrderStatus getStatus()            {
+        return status;
+    }
+
+    public LocalDateTime getPickupTimestamp()   {
+        return pickupTimestamp;
+    }
+
+    public LocalDateTime getDeliveryTimestamp() {
+        return deliveryTimestamp;
+    }
+
+    public Location getPickupLocation()    {
+        return pickupLocation;
+    }
+
+    public Location getDeliveryLocation()  {
+        return deliveryLocation;
+    }
+
+    public String getEndCustomerName()   {
+        return endCustomerName;
+    }
+
+    public String getEndCustomerAddress(){
+        return endCustomerAddress;
+    }
+
 
     // --- Setters (needed by Jackson) ---
-    public void setOrderId(String orderId)                      { this.orderId = orderId; }
-    public void setSequenceIndex(int sequenceIndex)             { this.sequenceIndex = sequenceIndex; }
-    public void setStatus(OrderStatus status)                   { this.status = status; }
-    public void setPickupTimestamp(LocalDateTime ts)            { this.pickupTimestamp = ts; }
-    public void setDeliveryTimestamp(LocalDateTime ts)          { this.deliveryTimestamp = ts; }
-    public void setPickupLocation(Location loc)                 { this.pickupLocation = loc; }
-    public void setDeliveryLocation(Location loc)               { this.deliveryLocation = loc; }
-    public void setEndCustomerName(String name)                 { this.endCustomerName = name; }
-    public void setEndCustomerAddress(String addr)              { this.endCustomerAddress = addr; }
+    public void setOrderId(String orderId) {
+        this.orderId = orderId;
+    }
+    public void setSequenceIndex(int sequenceIndex) {
+        this.sequenceIndex = sequenceIndex;
+    }
+    public void setStatus(OrderStatus status) {
+        this.status = status;
+    }
+    public void setPickupTimestamp(LocalDateTime ts) {
+        this.pickupTimestamp = ts;
+    }
+    public void setDeliveryTimestamp(LocalDateTime ts) {
+        this.deliveryTimestamp = ts;
+    }
+    public void setPickupLocation(Location loc)
+    { this.pickupLocation = loc;
+    }
+    public void setDeliveryLocation(Location loc){
+        this.deliveryLocation = loc;
+    }
+    public void setEndCustomerName(String name) {
+        this.endCustomerName = name;
+    }
+    public void setEndCustomerAddress(String addr) {
+        this.endCustomerAddress = addr;
+    }
 
     @Override
     public String toString() {
+
         return "[" + sequenceIndex + "] " + orderId + " -> " + endCustomerName;
     }
 }

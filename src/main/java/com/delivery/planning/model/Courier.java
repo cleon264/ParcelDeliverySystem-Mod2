@@ -34,23 +34,49 @@ public class Courier {
     private transient int remainingCapacity;
 
     // No-arg constructor — required by Jackson
-    public Courier() {}
+    public Courier() {
+
+    }
 
     // --- Getters ---
-    public String      getCourierId()       { return courierId; }
-    public String      getPassword()        { return password; }
-    public String      getName()            { return name; }
-    public VehicleType getVehicleType()     { return vehicleType; }
-    public int         getVehicleCapacity() { return vehicleCapacity; }
-    public Location    getCurrentLocation() { return currentLocation; }
-    public int         getRemainingCapacity(){ return remainingCapacity; }
+    public String getCourierId() {
+        return courierId;
+    }
+    public String getPassword() {
+        return password;
+    }
+    public String getName() {
+        return name;
+    }
+    public VehicleType getVehicleType() {
+        return vehicleType;
+    }
+    public int getVehicleCapacity() {
+        return vehicleCapacity;
+    }
+    public Location getCurrentLocation() {
+        return currentLocation;
+    }
+    public int getRemainingCapacity() {
+        return remainingCapacity;
+    }
 
     // --- Setters ---
-    public void setCourierId(String courierId)           { this.courierId = courierId; }
-    public void setPassword(String password)             { this.password = password; }
-    public void setName(String name)                     { this.name = name; }
-    public void setVehicleType(VehicleType vehicleType)  { this.vehicleType = vehicleType; }
-    public void setCurrentLocation(Location loc)         { this.currentLocation = loc; }
+    public void setCourierId(String courierId) {
+        this.courierId = courierId;
+    }
+    public void setPassword(String password) {
+        this.password = password;
+    }
+    public void setName(String name) {
+        this.name = name;
+    }
+    public void setVehicleType(VehicleType vehicleType) {
+        this.vehicleType = vehicleType;
+    }
+    public void setCurrentLocation(Location loc) {
+        this.currentLocation = loc;
+    }
 
     /**
      * When Jackson reads vehicleCapacity from JSON, we also initialise
